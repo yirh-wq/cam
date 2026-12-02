@@ -1,0 +1,556 @@
+/* ==========================================================================
+   Neon 2048 — Hoja de estilos Mobile-First
+   Reglas aplicadas:
+   - Sin anchos fijos en px para contenedores principales o layouts globales.
+   - Unidades relativas: rem, em, %, vw, vh, clamp(), min(), max().
+   - CSS Grid (estructuras 2D) y Flexbox con flex-wrap (componentes 1D).
+   ========================================================================== */
+
+:root {
+  --bg-page: #090d1a;
+  --bg-surface: #121a30;
+  --bg-board: #18223d;
+  --bg-cell-empty: #222f52;
+  --border-subtle: rgba(148, 163, 184, 0.22);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-cyan: #22d3ee;
+  --accent-violet: #a855f7;
+  --accent-pink: #ec4899;
+  --shadow-glow: 0 0.75rem 2.25rem rgba(15, 23, 42, 0.65);
+  --radius-lg: 1rem;
+  --radius-md: 0.65rem;
+  --radius-sm: 0.45rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.14), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.16), transparent 45%),
+    var(--bg-page);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--accent-cyan);
+}
+
+/* Contenedor principal fluido (Mobile-First) */
+.app-shell {
+  width: min(94vw, 66rem);
+  margin-inline: auto;
+  padding: clamp(0.85rem, 3vw, 2rem) clamp(0.5rem, 2.5vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 2.5vw, 1.5rem);
+}
+
+/* Cabecera con Flexbox y wrap obligatorio */
+.game-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.brand {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 6vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.brand-accent {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 0.9rem rgba(34, 211, 238, 0.45);
+}
+
+.brand-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: clamp(0.85rem, 2.6vw, 0.98rem);
+  color: var(--text-muted);
+}
+
+.scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  flex: 1 1 12rem;
+  justify-content: flex-start;
+}
+
+.score-card {
+  flex: 1 1 6rem;
+  min-width: 5.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 0.0625rem solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.score-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.score-value {
+  font-size: clamp(1.15rem, 3.5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Layout principal 2D con CSS Grid (apilado en móvil) */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 1.75rem);
+  align-items: start;
+}
+
+.board-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.action-bar {
+  width: min(100%, 28rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: space-between;
+}
+
+.btn {
+  flex: 1 1 6.5rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 0.0625rem solid transparent;
+  font-weight: 600;
+  font-size: clamp(0.86rem, 2.4vw, 0.98rem);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease, border-color 0.14s ease;
+}
+
+.btn-sound[aria-pressed="true"] {
+  border-color: rgba(34, 211, 238, 0.45);
+  color: var(--accent-cyan);
+}
+
+.size-bar {
+  width: min(100%, 28rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 0.0625rem solid var(--border-subtle);
+}
+
+.size-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.size-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 0.0625rem solid var(--border-subtle);
+  background: var(--bg-board);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.size-btn[aria-pressed="true"] {
+  background: rgba(34, 211, 238, 0.16);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-cyan), #0ea5e9);
+  color: #06121f;
+  box-shadow: 0 0.25rem 1rem rgba(34, 211, 238, 0.28);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--border-subtle);
+}
+
+/* Contenedor del tablero: fluido y cuadrado */
+.board-wrapper {
+  position: relative;
+  width: min(100%, 28rem);
+  aspect-ratio: 1 / 1;
+}
+
+.game-board {
+  --board-size: 4;
+  width: 100%;
+  height: 100%;
+  padding: clamp(0.45rem, 1.8vw, 0.85rem);
+  border-radius: var(--radius-lg);
+  background: var(--bg-board);
+  border: 0.0625rem solid var(--border-subtle);
+  box-shadow: var(--shadow-glow);
+  display: grid;
+  grid-template-columns: repeat(var(--board-size), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--board-size), minmax(0, 1fr));
+  gap: clamp(0.32rem, 1.4vw, 0.68rem);
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+.game-board[data-size="3"] .tile-cell {
+  font-size: clamp(1.4rem, 6.4vw, 2.35rem);
+}
+
+.game-board[data-size="5"] .tile-cell {
+  font-size: clamp(0.9rem, 3.9vw, 1.55rem);
+}
+
+.game-board:focus-visible {
+  box-shadow: 0 0 0 0.15rem var(--accent-cyan), var(--shadow-glow);
+}
+
+.tile-cell {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--bg-cell-empty);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: clamp(1.15rem, 5.2vw, 2rem);
+  line-height: 1;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+  overflow: hidden;
+}
+
+.tile-cell.tile-new {
+  animation: tile-pop 0.18s ease-out;
+}
+
+.tile-cell.tile-merged {
+  animation: tile-merge 0.2s ease-out;
+}
+
+@keyframes tile-pop {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tile-merge {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Paleta de fichas */
+.tile-2 { background: #1e293b; color: #e2e8f0; }
+.tile-4 { background: #263653; color: #f1f5f9; }
+.tile-8 { background: #0e7490; color: #ecfeff; }
+.tile-16 { background: #0284c7; color: #f0f9ff; }
+.tile-32 { background: #4f46e5; color: #eef2ff; }
+.tile-64 { background: #7c3aed; color: #f5f3ff; }
+.tile-128 {
+  background: #a21caf;
+  color: #fdf4ff;
+  font-size: clamp(1rem, 4.3vw, 1.7rem);
+  box-shadow: 0 0 0.8rem rgba(162, 28, 175, 0.45);
+}
+.tile-256 {
+  background: #be185d;
+  color: #fdf2f8;
+  font-size: clamp(1rem, 4.3vw, 1.7rem);
+  box-shadow: 0 0 0.9rem rgba(190, 24, 93, 0.5);
+}
+.tile-512 {
+  background: #e11d48;
+  color: #fff1f2;
+  font-size: clamp(1rem, 4.3vw, 1.7rem);
+  box-shadow: 0 0 1rem rgba(225, 29, 72, 0.55);
+}
+.tile-1024 {
+  background: #d97706;
+  color: #fffbeb;
+  font-size: clamp(0.88rem, 3.6vw, 1.45rem);
+  box-shadow: 0 0 1.1rem rgba(217, 119, 6, 0.55);
+}
+.tile-2048,
+.tile-super {
+  background: linear-gradient(135deg, #22d3ee, #a855f7);
+  color: #06121f;
+  font-size: clamp(0.85rem, 3.4vw, 1.4rem);
+  box-shadow: 0 0 1.35rem rgba(34, 211, 238, 0.7);
+}
+
+/* Capa de victoria / fin de partida */
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: rgba(9, 13, 26, 0.84);
+  backdrop-filter: blur(0.35rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-overlay[hidden] {
+  display: none;
+}
+
+.overlay-card {
+  width: min(100%, 20rem);
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 0.0625rem solid var(--border-subtle);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.overlay-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 1.6rem);
+  color: var(--accent-cyan);
+}
+
+.overlay-message {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Panel lateral de controles e instrucciones */
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: min(100%, 28rem);
+  margin-inline: auto;
+}
+
+.panel-card {
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 0.0625rem solid var(--border-subtle);
+}
+
+.panel-title {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+/* Cruceta bidimensional con CSS Grid */
+.dpad {
+  width: min(100%, 13rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  gap: 0.45rem;
+}
+
+.dpad-up { grid-area: up; }
+.dpad-left { grid-area: left; }
+.dpad-down { grid-area: down; }
+.dpad-right { grid-area: right; }
+
+.dpad-btn {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  border: 0.0625rem solid var(--border-subtle);
+  background: var(--bg-board);
+  color: var(--text-main);
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease, transform 0.12s ease;
+}
+
+.dpad-btn:hover {
+  background: #24335a;
+}
+
+.dpad-btn:active {
+  transform: scale(0.94);
+  background: var(--accent-cyan);
+  color: #06121f;
+}
+
+.instructions-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.instructions-list strong {
+  color: var(--text-main);
+}
+
+.status-note {
+  margin: 0.85rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(34, 211, 238, 0.08);
+  border: 0.0625rem solid rgba(34, 211, 238, 0.24);
+  color: var(--accent-cyan);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Breakpoints progresivos (unidades relativas em)
+   - Tablet (>= 48em ~ 768px)
+   - Escritorio (>= 64em ~ 1024px / 1440px)
+   ========================================================================== */
+
+@media (min-width: 48em) {
+  .scoreboard {
+    flex: 0 1 auto;
+    justify-content: flex-end;
+  }
+
+  .score-card {
+    flex: 0 1 7.5rem;
+  }
+
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+
+  .board-column {
+    align-items: stretch;
+  }
+
+  .action-bar,
+  .size-bar,
+  .board-wrapper {
+    width: 100%;
+    max-width: 31rem;
+  }
+
+  .controls-panel {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
+
+@media (min-width: 64em) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
+    justify-content: space-between;
+  }
+
+  .action-bar,
+  .size-bar,
+  .board-wrapper {
+    max-width: 32rem;
+  }
+}

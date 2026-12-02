@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon 2048 — Juego de Puzle Responsivo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="game-header">
+      <div class="brand">
+        <h1 class="brand-title">Neon <span class="brand-accent">2048</span></h1>
+        <p class="brand-subtitle">
+          Combina fichas iguales hasta alcanzar el bloque <strong id="target-badge">2048</strong>.
+        </p>
+      </div>
+
+      <section class="scoreboard" aria-label="Marcador">
+        <div class="score-card">
+          <span class="score-label">Puntos</span>
+          <strong id="score-value" class="score-value" aria-live="polite">0</strong>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Récord</span>
+          <strong id="best-value" class="score-value">0</strong>
+        </div>
+      </section>
+    </header>
+
+    <section class="workspace-grid" aria-label="Área principal de juego">
+      <div class="board-column">
+        <div class="action-bar">
+          <button id="btn-new-game" type="button" class="btn btn-primary">Nueva partida</button>
+          <button id="btn-undo" type="button" class="btn btn-secondary" disabled>Deshacer</button>
+          <button
+            id="btn-sound"
+            type="button"
+            class="btn btn-secondary btn-sound"
+            aria-pressed="true"
+            aria-label="Alternar efectos de sonido"
+          >
+            Sonido: ON
+          </button>
+        </div>
+
+        <div class="size-bar" role="group" aria-label="Tamaño del tablero">
+          <span class="size-label">Tablero:</span>
+          <div class="size-options">
+            <button type="button" class="size-btn" data-size="3" aria-pressed="false">3×3</button>
+            <button type="button" class="size-btn" data-size="4" aria-pressed="true">4×4</button>
+            <button type="button" class="size-btn" data-size="5" aria-pressed="false">5×5</button>
+          </div>
+        </div>
+
+        <div class="board-wrapper">
+          <div
+            id="game-board"
+            class="game-board"
+            role="grid"
+            aria-label="Tablero de Neon 2048 de 4 por 4"
+            tabindex="0"
+          ></div>
+
+          <div id="game-overlay" class="game-overlay" hidden aria-live="assertive">
+            <div class="overlay-card">
+              <h2 id="overlay-title" class="overlay-title"></h2>
+              <p id="overlay-message" class="overlay-message"></p>
+              <div class="overlay-actions">
+                <button id="btn-continue" type="button" class="btn btn-secondary" hidden>Seguir jugando</button>
+                <button id="btn-retry" type="button" class="btn btn-primary">Jugar de nuevo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="controls-panel" aria-label="Controles e instrucciones">
+        <div class="panel-card">
+          <h2 class="panel-title">Controles táctiles</h2>
+          <div class="dpad" role="group" aria-label="Cruceta de dirección">
+            <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Mover arriba">▲</button>
+            <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Mover izquierda">◀</button>
+            <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Mover abajo">▼</button>
+            <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Mover derecha">▶</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="panel-title">Cómo jugar</h2>
+          <ul class="instructions-list">
+            <li><strong>Móvil / Tablet:</strong> desliza el dedo sobre el tablero o usa la cruceta.</li>
+            <li><strong>Escritorio:</strong> usa las flechas del teclado o las teclas <code>W A S D</code>.</li>
+            <li><strong>Objetivo:</strong> une fichas iguales para sumar puntos y alcanzar <code id="target-instruction">2048</code>.</li>
+          </ul>
+          <p id="status-announcement" class="status-note" aria-live="polite">
+            Listo para jugar. Realiza tu primer movimiento.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script defer src="game.js"></script>
+  <script defer src="ui.js"></script>
+</body>
+</html>
